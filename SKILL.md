@@ -427,7 +427,8 @@ if wanted, and continue the pipeline. Tested 2026-12-10 on a 75 s synthetic take
 mid-line flub, retakes): EDL passed the cut validator first try; the 44 s render re-transcribed at 99.2%
 of the script. Not yet tested on real phone footage or with off-script ad-libs that should be kept
 (it drops anything not in the script: add an ad-lib to the script file to keep it).
-Pacing: defaults leave ~0.5 s at cuts; for TikTok try `--pad-in 0.05 --pad-out 0.08`.
+Pacing: tested 2026-12-10, `--pad-in 0.05 --pad-out 0.08` only shortened the test cut from 44.3 s to 43.6 s; the
+remaining pauses are inside the kept takes, so padding is not the lever. Untested on real footage.
 
 ## EDL format
 
