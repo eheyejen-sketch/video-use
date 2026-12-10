@@ -430,6 +430,16 @@ of the script. Not yet tested on real phone footage or with off-script ad-libs t
 Pacing: tested 2026-12-10, `--pad-in 0.05 --pad-out 0.08` only shortened the test cut from 44.3 s to 43.6 s; the
 remaining pauses are inside the kept takes, so padding is not the lever. Untested on real footage.
 
+## Voiceover-driven motion graphics: `helpers/beat_timing.py` (added 2026-12-10)
+
+For motion-graphics videos whose narration is recorded later: give it the script beats
+(`[{"id","say"}]`) and the recording (phone .m4a etc.); it returns each beat's start/end from local
+faster-whisper word timestamps, so compositions can be re-timed to the real voice automatically.
+Numbers/ordinals normalized ("2027" = "two thousand twenty seven", "1st" = "first"); a separate later
+reading of a beat (a retake) wins; beats not found are interpolated and listed under "missing".
+Tested 2026-12-10 on a 26 s synthetic take with a false start + "sorry, let me redo that": all 4 beats
+placed correctly (retake chosen). Not yet tested on a real phone recording.
+
 ## EDL format
 
 ```json
