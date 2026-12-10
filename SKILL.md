@@ -411,6 +411,24 @@ One sub-agent = one file (unique filenames, parallel agents don't overwrite each
 
 Match the source unless the user asked for something specific. Common targets: `1920×1080@24` cinematic, `1920×1080@30` screen content, `1080×1920@30` vertical social, `3840×2160@24` 4K cinema, `1080×1080@30` square. `render.py` defaults the scale to 1080p from any source; pass `--filter` or edit the extract command for other targets. Worth asking the user which delivery format matters.
 
+## Scripted takes: `helpers/script_match.py` (added 2026-12-10)
+
+When the footage is someone reading a known script (talking-head TikToks with retakes), do not pick
+keeper takes by reading the packed transcript. After INGEST, run:
+
+    helpers/script_match.py <edit-dir> --script <script.txt>   # one spoken line per line; [brackets] ignored
+
+It splits the verbatim transcript at pauses, matches each utterance to script lines, and keeps the
+LAST full take of each line (a take followed by "let me do that again" counts as a flub; a line said in
+two breaths still counts, with the pause cut). It writes `script_match.txt` (verdict + reason per
+utterance, and MISSING lines that need a reshoot), `script_match.json`, and `edl.suggested.json`
+(ranges in script order + omissions for everything dropped). Copy it to `edl.json`, add grade/overlays
+if wanted, and continue the pipeline. Tested 2026-12-10 on a 75 s synthetic take (false start, aside,
+mid-line flub, retakes): EDL passed the cut validator first try; the 44 s render re-transcribed at 99.2%
+of the script. Not yet tested on real phone footage or with off-script ad-libs that should be kept
+(it drops anything not in the script: add an ad-lib to the script file to keep it).
+Pacing: defaults leave ~0.5 s at cuts; for TikTok try `--pad-in 0.05 --pad-out 0.08`.
+
 ## EDL format
 
 ```json
